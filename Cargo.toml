@@ -38,8 +38,8 @@ tauri-plugin-updater = "2"
 # Keep the major in step with the plugin's (`cargo tree -i reqwest`).
 reqwest = { version = "0.13", default-features = false, features = ["socks"] }
 
-# Windows and Linux write their start-at-login entries themselves.
-[target.'cfg(not(any(windows, target_os = "linux")))'.dependencies]
+# Windows writes its start-at-login entry itself.
+[target.'cfg(not(windows))'.dependencies]
 tauri-plugin-autostart = "2"
 
 [target.'cfg(unix)'.dependencies]
@@ -69,8 +69,9 @@ webview2-com = "0.39"
 # Same major as the copy auto-launch pulls; reads the system proxy.
 windows-registry = "0.6"
 # The start-at-login entry, pinned to the current user (the autostart
-# plugin's builder cannot set that mode).
-auto-launch = "0.6"
+# plugin's builder cannot set that mode). 0.6.1 is also the floor for the
+# plugin's copy on Linux: it quotes the Exec path in the autostart entry.
+auto-launch = "0.6.1"
 
 [dev-dependencies]
 flate2 = "1"
