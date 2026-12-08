@@ -694,9 +694,20 @@ pub fn on_window_event(window: &Window, event: &WindowEvent) {
                 }
             });
         }
-        // On Linux tao sends ThemeChanged with a placeholder window id that
-        // tauri drops, so it never arrives here; `platform::linux_theme`
-        // follows the portal's SettingChanged signal instead.
+        // tao reports the portal's "no preference" as light, so on Linux the
+        // event only triggers a fresh read that keeps the theme unless the
+        // portal states one.
+        #[cfg(target_os = "linux")]
+        WindowEvent::ThemeChanged(_) => {
+            let app = window.app_handle().clone();
+            defer("bubble-theme", move || {
+                if let (Some(runtime), Some(is_dark)) =
+                    (runtime_of(&app), platform::linux::portal_prefers_dark())
+                {
+                    runtime.set_dark(is_dark);
+                }
+            });
+        }
         _ => {}
     }
 }

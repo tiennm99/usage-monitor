@@ -224,7 +224,7 @@ const PORTAL_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(2);
 /// dark flag: 1 prefers dark, 2 prefers light. "No preference" (0), any
 /// other value and an unreachable portal give `None`, so the caller keeps
 /// its current theme. tao's `Window::theme()` maps all of those to light.
-pub fn color_scheme_is_dark(scheme: Option<u32>) -> Option<bool> {
+fn color_scheme_is_dark(scheme: Option<u32>) -> Option<bool> {
     match scheme {
         Some(1) => Some(true),
         Some(2) => Some(false),

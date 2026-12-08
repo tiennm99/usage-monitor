@@ -1069,10 +1069,6 @@ fn setup(app: &mut tauri::App, cli: &CliArgs) -> Result<(), Box<dyn Error>> {
     scheduler::spawn(config, rx, Arc::clone(&runtime))?;
     runtime.send(Message::PollNow);
 
-    // tao's theme change never reaches a window on Linux; follow the portal.
-    #[cfg(target_os = "linux")]
-    platform::linux_theme::spawn(app.handle());
-
     // Without the thread the bubbles just stay up over fullscreen apps.
     if let Err(err) = fullscreen::spawn(Arc::clone(&runtime)) {
         log::error!("fullscreen check thread could not start: {err}");
