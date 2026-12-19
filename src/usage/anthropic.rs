@@ -17,7 +17,7 @@ const MESSAGES_URL: &str = "https://api.anthropic.com/v1/messages";
 const BETA_HEADER: &str = "oauth-2025-04-20";
 const API_VERSION: &str = "2023-06-01";
 
-const PROBE_MODELS: &[&str] = &["claude-3-haiku-20240307", "claude-haiku-4-5-20251001"];
+const PROBE_MODELS: &[&str] = &["claude-haiku-5-5", "claude-haiku-4-5-20251001"];
 
 pub struct ClaudeProvider {
     locator: Locator,
